@@ -1,0 +1,251 @@
+[
+  {
+    "student": "Siju K S",
+    "raw_link": "https://github.com/sijuswamyresearch/Mathematics-DigiLab/tree/main/experiments",
+    "status": "OK",
+    "owner": "sijuswamyresearch",
+    "repo": "Mathematics-DigiLab",
+    "default_branch": "main",
+    "num_notebooks": 1,
+    "notebooks": [
+      "Lab_1.ipynb"
+    ],
+    "notebook_details": [
+      {
+        "path": "Lab_1.ipynb",
+        "valid": true,
+        "num_code_cells": 1,
+        "num_markdown_cells": 2,
+        "imports": [
+          "numpy",
+          "pandas"
+        ],
+        "has_outputs": false,
+        "error_outputs": 0,
+        "total_lines": 2
+      }
+    ],
+    "all_files": [
+      "Lab_1.ipynb",
+      "README.md",
+      "experiments/EXP1.md",
+      "experiments/EXP2.md",
+      "script/Lab1_code1.png",
+      "script/Lab1_code2.png"
+    ],
+    "error": null
+  },
+  {
+    "student": "Merina Aruja",
+    "raw_link": "https://github.com/merinaaruja/24BSE1211-Lab-Manual",
+    "status": "No Notebook",
+    "owner": "merinaaruja",
+    "repo": "24BSE1211-Lab-Manual",
+    "default_branch": "main",
+    "num_notebooks": 0,
+    "notebooks": [],
+    "notebook_details": [],
+    "all_files": [
+      "README.md",
+      "experiment/LAB1.md",
+      "experiment/LAB2.md"
+    ],
+    "error": null
+  },
+  {
+    "student": "Jobin Jose",
+    "raw_link": "https://github.com/JobinMecheril/24BSE1211-Lab-Manual",
+    "status": "OK",
+    "owner": "JobinMecheril",
+    "repo": "24BSE1211-Lab-Manual",
+    "default_branch": "main",
+    "num_notebooks": 1,
+    "notebooks": [
+      "LAB1.ipynb"
+    ],
+    "notebook_details": [
+      {
+        "path": "LAB1.ipynb",
+        "valid": true,
+        "num_code_cells": 1,
+        "num_markdown_cells": 3,
+        "imports": [],
+        "has_outputs": false,
+        "error_outputs": 0,
+        "total_lines": 0
+      }
+    ],
+    "all_files": [
+      "LAB1.ipynb",
+      "README.md",
+      "experiment/LAB1.md",
+      "experiment/LAB2.md"
+    ],
+    "error": null
+  },
+  {
+    "student": "ATHIRAMOL T V",
+    "raw_link": "https://github.com/athiratv91/24BSC1211-LAB-MANUAL",
+    "status": "No Notebook",
+    "owner": "athiratv91",
+    "repo": "24BSC1211-LAB-MANUAL",
+    "default_branch": "main",
+    "num_notebooks": 0,
+    "notebooks": [],
+    "notebook_details": [],
+    "all_files": [
+      "README.md",
+      "experiment/LAB1.md",
+      "experiment/LAB2.md",
+      "experiment/LAB3.md"
+    ],
+    "error": null
+  },
+  {
+    "student": "Jisha Ann Abraham",
+    "raw_link": "https://github.com/Jisha-Ann-Abraham/24BSE1211-Lab-Manual",
+    "status": "OK",
+    "owner": "Jisha-Ann-Abraham",
+    "repo": "24BSE1211-Lab-Manual",
+    "default_branch": "main",
+    "num_notebooks": 1,
+    "notebooks": [
+      "Lab2.ipynb"
+    ],
+    "notebook_details": [
+      {
+        "path": "Lab2.ipynb",
+        "valid": true,
+        "num_code_cells": 1,
+        "num_markdown_cells": 1,
+        "imports": [
+          "matplotlib",
+          "numpy",
+          "sympy"
+        ],
+        "has_outputs": true,
+        "error_outputs": 0,
+        "total_lines": 81
+      }
+    ],
+    "all_files": [
+      "Lab2.ipynb",
+      "README.md",
+      "experiment/LAB1.md",
+      "experiment/LAB2.md"
+    ],
+    "error": null
+  },
+  {
+    "student": "smitha.K.S",
+    "raw_link": "https://github.com/smithakaithamattom/24BSE1211-Lab-Manual",
+    "status": "No Notebook",
+    "owner": "smithakaithamattom",
+    "repo": "24BSE1211-Lab-Manual",
+    "default_branch": "main",
+    "num_notebooks": 0,
+    "notebooks": [],
+    "notebook_details": [],
+    "all_files": [
+      "README.md",
+      "experiment/LAB 2.md",
+      "experiment/LAB1.md"
+    ],
+    "error": null
+  },
+  {
+    "student": "SNEHA SARA SAJEEV",
+    "raw_link": "https://github.com/snehasajeev-web/24BST1101--LAB-MANUAL",
+    "status": "No Notebook",
+    "owner": "snehasajeev-web",
+    "repo": "24BST1101--LAB-MANUAL",
+    "default_branch": "main",
+    "num_notebooks": 0,
+    "notebooks": [],
+    "notebook_details": [],
+    "all_files": [
+      "README.md",
+      "experiment/LAB1.md",
+      "experiment/LAB2.md",
+      "experiment/LAB3.md",
+      "experiment/LAB4.md",
+      "experiment/LAB5.md",
+      "experiment/LAB6.md",
+      "experiment/LAB7.md"
+    ],
+    "error": null
+  },
+  {
+    "student": "Prince Achankunju",
+    "raw_link": "https://github.com/PrinceAchankunju/LabManual",
+    "status": "No Notebook",
+    "owner": "PrinceAchankunju",
+    "repo": "LabManual",
+    "default_branch": "main",
+    "num_notebooks": 0,
+    "notebooks": [],
+    "notebook_details": [],
+    "all_files": [
+      "Exp 1.md",
+      "README.md",
+      "exp 2.md"
+    ],
+    "error": null
+  },
+  {
+    "student": "Derin Raju",
+    "raw_link": "https://github.com/derinraju/24BSE1211-Lab-Manual",
+    "status": "Not Find",
+    "owner": "derinraju",
+    "repo": "24BSE1211-Lab-Manual",
+    "default_branch": null,
+    "num_notebooks": 0,
+    "notebooks": [],
+    "notebook_details": [],
+    "all_files": [],
+    "error": "Repo Not Found"
+  },
+  {
+    "student": "Lekha Susan Jacob",
+    "raw_link": "https://github.com/lekhasusan-hub/24BSE1211--LAB-MANUAL",
+    "status": "No Notebook",
+    "owner": "lekhasusan-hub",
+    "repo": "24BSE1211--LAB-MANUAL",
+    "default_branch": "main",
+    "num_notebooks": 0,
+    "notebooks": [],
+    "notebook_details": [],
+    "all_files": [
+      "README.md",
+      "experiment/Lab1.md",
+      "experiment/Lab3.md",
+      "experiment/lab2.md"
+    ],
+    "error": null
+  },
+  {
+    "student": "VISHNA",
+    "raw_link": "https://github.com/vishnadd-tech/24BSE1211_Lab-Manual",
+    "status": "No Notebook",
+    "owner": "vishnadd-tech",
+    "repo": "24BSE1211_Lab-Manual",
+    "default_branch": "main",
+    "num_notebooks": 0,
+    "notebooks": [],
+    "notebook_details": [],
+    "all_files": [
+      "README.md",
+      "experiment/LAB1.md",
+      "experiment/LAB10.md",
+      "experiment/LAB2.md",
+      "experiment/LAB3.md",
+      "experiment/LAB4.md",
+      "experiment/LAB5.md",
+      "experiment/LAB6.md",
+      "experiment/LAB7.md",
+      "experiment/LAB8.md",
+      "experiment/LAB9.md"
+    ],
+    "error": null
+  }
+]

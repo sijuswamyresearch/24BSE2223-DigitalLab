@@ -1,0 +1,12 @@
+---
+title: "Rubrics for Continuous Evaluation"
+subtitle: "Unified 25-Mark Assessment Framework (24BSE2223-A / B / C)"
+---
+
+Continuous internal evaluation (**25 Marks**) applies uniformly across all three B.Tech S4 tracks with non-overlapping proficiency bands.
+
+| No. | Criterion | Exceptional (80%–100%) | Highly Proficient (60%–79%) | Adequate (50%–59%) | Moderate (40%–49%) | Unsatisfactory (< 40%) |
+|:---:|:---|:---|:---|:---|:---|:---|
+| **1** | **Laboratory Performance (15 Marks)** | Demonstrates mastery of both first-principles theory and `Python/SymPy` implementation; validates assumptions independently. | Demonstrates strong understanding of theoretical concepts and experimental workflows; active engagement throughout. | Demonstrates moderate understanding of core principles and `Python` implementation with minor guidance. | Shows limited grasp of theory and coding workflow; incomplete engagement during the session. | Hesitant with both mathematical theory and `Python` execution; incomplete participation. |
+| **2** | **Digital Record / Output (5 Marks)** | Accurate numerical/symbolic results, diagnostic plots, and sound inference grounded in verification; submitted on time. | Accurate results and proper inference with minor omissions in diagnostic checks; submitted on time. | Results and inference are partially correct; submitted within the stipulated deadline. | Results partially accurate; mathematical inference missing or unsupported; submitted on time. | Results and inference incorrect; digital record not submitted within the stipulated time. |
+| **3** | **Viva Voce (5 Marks)** | Answers all viva questions accurately, explaining underlying assumptions, edge cases, and AI/engineering relevance. | Answers at least 75% of questions accurately with minor conceptual gaps. | Answers at least 50% of questions accurately, covering essential concepts. | Answers at least 40% of questions accurately, showing significant conceptual gaps. | Answers fewer than 40% of questions accurately, indicating insufficient preparation. |

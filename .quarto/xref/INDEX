@@ -1,0 +1,23 @@
+{
+  "index.qmd": {
+    "index.html": "bbda836a"
+  },
+  "rubric.qmd": {
+    "rubric.html": "5470cb91"
+  },
+  "track-a.qmd": {
+    "track-a.html": "878a3cfd"
+  },
+  "track-b.qmd": {
+    "track-b.html": "c09454a0"
+  },
+  "track-c.qmd": {
+    "track-c.html": "82d9c9d6"
+  },
+  "faculty-handbook.qmd": {
+    "faculty-handbook.html": "aa6ae664"
+  },
+  "prob_stats_rp_full_walkthrough.ipynb": {
+    "prob_stats_rp_full_walkthrough.html": "a3e7a7e2"
+  }
+}

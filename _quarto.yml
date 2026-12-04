@@ -1,0 +1,60 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "24BSE2223: B.Tech S4 Mathematics Lab"
+  description: "Digital Laboratory Manual | Saintgits College of Engineering (Autonomous)"
+  page-navigation: true
+  navbar:
+    left:
+      - href: track-a.qmd
+        text: "24BSE2223-A (Random Processes)"
+      - href: track-b.qmd
+        text: "24BSE2223-B (Statistics)"
+      - href: track-c.qmd
+        text: "24BSE2223-C (Transforms)"
+      - href: rubric.qmd
+        text: Evaluation Rubric
+
+  sidebar:
+    style: "docked"
+    search: true
+    contents:
+      - href: index.qmd
+        text: "Course Selection Page"
+      - section: "Course Versions (Select Track)"
+        contents:
+          - href: track-a.qmd
+            text: "24BSE2223-A: Probability & Random Processes"
+          - href: track-b.qmd
+            text: "24BSE2223-B: Probability & Statistics"
+          - href: track-c.qmd
+            text: "24BSE2223-C: Probability & Transforms"
+      - href: rubric.qmd
+        text: "Continuous Evaluation Rubric"
+      - href: faculty-handbook.qmd
+        text: "Faculty Handbook"  
+
+jupyter: python3
+
+format:
+  live-html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 2
+    toc-location: right
+    code-copy: true
+    code-tools: true
+    html-math-method: mathjax
+    pyodide:
+      packages:
+        - numpy
+        - scipy
+        - matplotlib
+
+execute:
+  freeze: auto
+  warning: false
+  message: false

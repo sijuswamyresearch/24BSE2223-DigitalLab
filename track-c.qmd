@@ -1,0 +1,612 @@
+---
+title: "24BSE2223-C: Probability and Transforms"
+subtitle: "Track C Digital Laboratory Manual"
+---
+
+[<- Back to Track Selection (Home)](index.qmd)
+
+# Course Overview
+
+Welcome to the digital laboratory manual for **24BSE2223-C: Probability and Transforms**. This manual bridges **first-principles probability and transform theory**, **reproducible Python/SymPy computation**, and **AI-era engineering problem solving**—replacing unverified API snippets with diagnostic checks, pole-zero stability intuition, and spectral signal processing.
+
+## Institutional Vision & Mission
+
+**Vision:** To become a globally recognised dynamic institution fostering excellence in education, research and innovation leading to a sustainable and progressive society, while upholding a value system with trust and empowerment at all levels.
+
+**Mission:**
+
+- Transform adults into professionals capable of augmenting positive change.
+- Inculcate confidence and commitment by ensuring holistic development.
+- Create an ecosystem that fosters advances in technology, research and innovation.
+
+## Course Outcomes (COs)
+
+| CO | Description | Mapped Labs |
+|:---|:------------|:------------|
+| **CO1** | Apply descriptive statistics, robust estimators, and basic probability to analyze and interpret engineering data computationally. | Labs 01–03 |
+| **CO2** | Apply discrete probability distributions (Binomial, Poisson) to model, verify, and solve engineering and ML classification problems. | Labs 04–05 |
+| **CO3** | Apply continuous probability distributions (Normal, Uniform) to model uncertainty, perform diagnostics, and detect anomalies. | Labs 06–07 |
+| **CO4** | Apply Laplace transform methods symbolically and numerically to analyze system stability and solve differential equations. | Labs 08–09 |
+| **CO5** | Apply Fourier transform (FFT/iFFT) methods to decompose signals, diagnose spectra, and perform spectral denoising. | Lab 10 |
+
+## CO–PO Mapping
+
+| CO | PO1 | PO2 | PO3 | PO4 | PO5 | PO6 | PO7 | PO8 | PO9 | PO10 | PO11 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:----:|:----:|
+| **CO1** | 3 | 3 | - | 2 | 3 | - | - | 1 | - | - | - |
+| **CO2** | 3 | 3 | - | 2 | 3 | - | - | 1 | - | - | - |
+| **CO3** | 3 | 3 | - | 2 | 3 | - | - | 1 | - | - | - |
+| **CO4** | 3 | 3 | - | 2 | 3 | - | - | 1 | - | - | - |
+| **CO5** | 3 | 3 | - | 2 | 3 | - | - | 1 | - | - | - |
+
+*Correlation levels: 1 – Low, 2 – Medium, 3 – High, `-` – No Correlation.*
+
+## Digital Lab & Academic Integrity Guidelines
+
+1. **Reproducibility First:** Every simulation must use an explicit random generator seed (`rng = np.random.default_rng(42)` or your roll number).
+2. **Verify Before Interpreting:** Check Regions of Convergence (ROC) in Laplace transforms, cross-check symbolic ODE solutions against numerical solvers (`solve_ivp`), and verify FFT amplitude scaling (`endpoint=False`, `2/N` normalization).
+3. **Roll-Number Parameterization:** Use your unique university roll number to seed assigned application problems.
+4. **AI-Era Academic Integrity:** Using AI assistants to debug syntax is permitted, provided you can explain every mathematical assumption, pole location, and spectral peak in your viva voce.
+
+# Rubrics for Continuous Evaluation
+
+| No. | Criterion | Exceptional (80%–100%) | Highly Proficient (60%–79%) | Adequate (50%–59%) | Moderate (40%–49%) | Unsatisfactory (< 40%) |
+|:---:|:---|:---|:---|:---|:---|:---|
+| **1** | **Laboratory Performance (15 Marks)** | Demonstrates mastery of both first-principles theory and Python/SymPy implementation; validates assumptions independently. | Demonstrates strong understanding of theoretical concepts and experimental workflows; active engagement throughout. | Demonstrates moderate understanding of core principles and Python implementation with minor guidance. | Shows limited grasp of theory and coding workflow; incomplete engagement during the session. | Hesitant with both mathematical theory and Python execution; incomplete participation. |
+| **2** | **Digital Record / Output (5 Marks)** | Accurate numerical/symbolic results, diagnostic plots, and sound inference grounded in verification; submitted on time. | Accurate results and proper inference with minor omissions in diagnostic checks; submitted on time. | Results and inference are partially correct; submitted within the stipulated deadline. | Results partially accurate; mathematical inference missing or unsupported; submitted on time. | Results and inference incorrect; digital record not submitted within the stipulated time. |
+| **3** | **Viva Voce (5 Marks)** | Answers all viva questions accurately, explaining underlying assumptions, edge cases, and AI/engineering relevance. | Answers at least 75% of questions accurately with minor conceptual gaps. | Answers at least 50% of questions accurately, covering essential concepts. | Answers at least 40% of questions accurately, showing significant conceptual gaps. | Answers fewer than 40% of questions accurately, indicating insufficient preparation. |
+
+# Lab 01: Python Statistical & Symbolic Toolkit
+
+*CO1 | Reproducible Computing, Vectorization, and Symbolic Verification*
+
+## Aim
+Introduce the core Python ecosystem (`numpy`, `scipy.stats`, `pandas`, `matplotlib`, `sympy`) for reproducible simulation, tabular analysis, and symbolic-to-numerical verification (**CO1**).
+
+## Case (Problem Statement)
+Demonstrate the core Python statistical stack by simulating $N = 1000$ samples from $\text{Binomial}(n=10, p=0.5)$, verifying the empirical mean against the symbolic expectation $\mathbb{E}[X] = 5$, and visualizing the distribution.
+
+## Algorithm
+1. Import `numpy`, `pandas`, `matplotlib.pyplot`, `scipy.stats`, and `sympy`.
+2. Initialize a reproducible random number generator (`rng = np.random.default_rng(42)`).
+3. Simulate $N = 1000$ Binomial($n=10, p=0.5$) trials and compute the symbolic expectation $\mathbb{E}[X]$ using `sympy.summation`.
+4. Summarize the simulated array in a `pandas.DataFrame` and plot the empirical histogram against the theoretical mean.
+
+## Python Implementation & Verification
+
+```{python}
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy.stats import binom
+import sympy as sp
+
+rng = np.random.default_rng(seed=42)
+samples = rng.binomial(n=10, p=0.5, size=1000)
+
+x_sym = sp.Symbol("x", integer=True)
+n_val, p_val = 10, sp.Rational(1, 2)
+pmf_expr = sp.binomial(n_val, x_sym) * (p_val**x_sym) * ((1 - p_val)**(n_val - x_sym))
+expected_val = sp.summation(x_sym * pmf_expr, (x_sym, 0, n_val))
+print(f"Symbolic E[X]: {expected_val} | Empirical Mean (N=1000): {samples.mean():.4f}")
+
+df = pd.DataFrame({"successes": samples})
+print(df.describe().T[["count", "mean", "std", "min", "max"]])
+
+fig, ax = plt.subplots(figsize=(7, 3.6))
+ax.hist(samples, bins=np.arange(-0.5, 11.5, 1), density=True, edgecolor="black", alpha=0.75)
+ax.axvline(float(expected_val), color="crimson", linestyle="--", label=f"Theoretical Mean = {expected_val}")
+ax.set_title("Binomial(n=10, p=0.5) Empirical vs. Theoretical Mean")
+ax.set_xlabel("Number of Successes")
+ax.set_ylabel("Probability Density")
+ax.legend()
+ax.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+## AI-Era Bridge & Roll-Number Task
+Replace `seed=42` with the last 4 digits of your roll number and track $|\bar{X} - np|$ for $N \in \{100, 1000, 10000\}$.
+
+# Lab 02: Measures of Central Tendency & Robust Scaling
+
+*CO1 | Mean, Median, Mode, and Outlier Sensitivity in ML Pipelines*
+
+## Aim
+Compute mean, median, and mode from first principles and diagnose when skewness or outliers break arithmetic mean estimation (**CO1**).
+
+## Case (Problem Statement)
+Calculate the measures of central tendency (mean, median, mode) and skewness for the baseline scores `[85, 90, 88, 75, 95, 90, 80, 85, 100, 85]`, then inject a single corrupted reading (`250`) to compare mean vs. median robustness.
+
+## Algorithm
+1. Import `numpy`, `matplotlib.pyplot`, and `scipy.stats`.
+2. Define the baseline dataset (`scores`) and a contaminated dataset with one extreme outlier (`250`).
+3. Compute mean, median, mode, and skewness for both datasets to quantify outlier sensitivity.
+4. Visualize the distribution shift using side-by-side boxplots and a histogram with mean/median markers.
+
+
+## Python Implementation & Verification
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import stats
+
+scores = np.array([85, 90, 88, 75, 95, 90, 80, 85, 100, 85])
+scores_contaminated = np.append(scores, 250)
+
+def summarize(arr, label):
+    mean_v = np.mean(arr)
+    med_v = np.median(arr)
+    mode_v = stats.mode(arr, keepdims=True).mode[0]
+    skew_v = stats.skew(arr)
+    print(f"{label:18s} | Mean: {mean_v:6.2f} | Median: {med_v:6.2f} | Mode: {mode_v:3d} | Skewness: {skew_v:+.2f}")
+
+summarize(scores, "Clean Data")
+summarize(scores_contaminated, "With 1 Outlier")
+
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.4))
+axes[0].boxplot([scores, scores_contaminated], tick_labels=["Clean", "Contaminated"])
+axes[0].set_title("Outlier Impact on Distribution")
+axes[1].hist(scores, bins=6, edgecolor="black", alpha=0.75)
+axes[1].axvline(np.mean(scores), color="crimson", linestyle="--", label="Mean")
+axes[1].axvline(np.median(scores), color="teal", linestyle="-.", label="Median")
+axes[1].set_title("Clean Scores: Mean vs. Median")
+axes[1].legend()
+plt.tight_layout()
+plt.show()
+```
+
+## AI-Era Bridge & Application Problems
+In ML preprocessing, `StandardScaler` uses the **mean** while `RobustScaler` uses the **median**.
+
+1. **Student Exam Scores:** `[55, 67, 89, 45, 67, 72, 67, 78, 88, 93, 45, 56, 78, 89, 90, 67, 76, 83, 45, 67, 85, 91, 60, 79, 73, 68, 85, 92, 60, 55]`.
+2. **Concrete Cylinder Strength (MPa):** `[28.5, 30.2, 29.8, 31.1, 28.9, 30.0, 30.4, 29.9, 31.2, 30.6, 28.7, 29.5, 30.3, 29.7, 30.8, 30.1, 30.5, 30.0, 29.3, 31.0, 28.8, 30.9, 29.6, 30.2, 31.3, 30.0, 29.4, 30.7, 28.6, 30.3]`.
+
+# Lab 03: Measures of Dispersion & Anomaly Detection
+
+*CO1 | Bessel's Correction, IQR/MAD, and Z-Score Thresholding*
+
+## Aim
+Quantify spread using range, Bessel-corrected sample standard deviation ($n-1$), IQR, and MAD, and apply them to anomaly detection (**CO1**).
+
+## Case (Problem Statement)
+Find the range, Bessel-corrected sample standard deviation, IQR, scaled MAD, and Z-scores for the dataset `[10, 15, 8, 22, 17, 13, 9]`, and contrast `ddof=1` against `ddof=0`.
+
+## Algorithm
+1. Import `numpy` and `scipy.stats.median_abs_deviation`.
+2. Define the dataset as a floating-point NumPy array.
+3. Compute the range (`max - min`), sample standard deviation (`ddof=1`), population standard deviation (`ddof=0`), IQR, and scaled MAD.
+4. Standardize each observation into a Z-score $(x_i - \bar{x})/s$ to screen for anomalies.
+
+## Python Implementation & Verification
+
+```{python}
+import numpy as np
+from scipy.stats import median_abs_deviation
+
+data = np.array([10, 15, 8, 22, 17, 13, 9], dtype=float)
+print(f"Range: {np.ptp(data):.2f}")
+print(f"Sample Std (ddof=1): {np.std(data, ddof=1):.4f} | Pop Std (ddof=0): {np.std(data, ddof=0):.4f}")
+q75, q25 = np.percentile(data, [75, 25])
+print(f"IQR: {q75 - q25:.2f} | Scaled MAD: {median_abs_deviation(data, scale='normal'):.4f}")
+print("Z-scores:", np.round((data - np.mean(data)) / np.std(data, ddof=1), 2))
+```
+
+## Application Problems
+
+1. **CNC Rod Diameters (mm):** `[10.01, 10.03, 9.98, 10.05, 10.00, 10.02, 10.04, 9.99, 10.01, 10.03, 9.97, 10.06, 10.02, 10.01, 9.98, 10.00, 10.04, 9.96, 10.02, 10.01]` — flag any rod with $|Z| > 2$.
+2. **Sensor Temperature Shift (°C):** `[22.4, 22.7, 22.5, 22.9, 22.8, 22.6, 22.7, 22.3, 22.9, 22.6]`.
+
+# Lab 04: Binomial Distribution & Binary Cross-Entropy
+
+*CO2 | Bernoulli Trials, PMF Normalization, and Classification Loss*
+
+## Aim
+Model independent Bernoulli trials with the Binomial distribution, verify PMF normalization, and connect Binomial likelihood to Binary Cross-Entropy (**CO2**).
+
+## Case (Problem Statement)
+Find the probability of obtaining exactly $6$ successes in $10$ independent Bernoulli trials with success probability $p = 0.5$, verify PMF normalization, and compare against Monte Carlo simulation.
+
+## Algorithm
+1. Import `numpy`, `matplotlib.pyplot`, and `scipy.stats.binom`.
+2. Set the Binomial parameters $n = 10$, $p = 0.5$, and target count $k = 6$.
+3. Evaluate the PMF across $k \in \{0, \dots, 10\}$, verify $\sum P(X = k) = 1$, and compute $P(X = 6)$.
+4. Cross-check against $N = 10{,}000$ simulated trials and plot the PMF bar chart highlighting $k = 6$.
+
+## Python Implementation & Verification
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import binom
+
+n, p = 10, 0.5
+k_vals = np.arange(0, n + 1)
+pmf_vals = binom.pmf(k_vals, n, p)
+assert np.isclose(pmf_vals.sum(), 1.0)
+print(f"P(X = 6) = {binom.pmf(6, n, p):.4f}")
+
+rng = np.random.default_rng(42)
+sim = rng.binomial(n=n, p=p, size=10000)
+print(f"Theoretical Mean={n*p:.2f}, Empirical={sim.mean():.3f}")
+
+fig, ax = plt.subplots(figsize=(7, 3.6))
+ax.bar(k_vals, pmf_vals, color="#0f3d6e", alpha=0.85, label="Theoretical PMF")
+ax.bar(6, binom.pmf(6, n, p), color="#b31b1b", label="Target: k = 6")
+ax.set_title(f"Binomial(n={n}, p={p}) PMF")
+ax.set_xlabel("Successes (k)")
+ax.set_ylabel("P(X = k)")
+ax.legend()
+ax.grid(axis="y", alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+##  Application Problems
+1. **Network Packet Transmission:** $p = 0.95, n = 15$ packets. Find $P(X=13)$, $P(X<13)$, $P(5 \le X \le 10)$ and plot the PMF.
+2. **Quality Control:** $p = 0.98, n = 20$ components. Find $P(X=19)$, $P(X=20)$, $P(X \le 18)$, and $P(17 \le X \le 19)$.
+
+# Lab 05: Poisson Distribution & Rare-Event Modeling
+
+*CO2 | Poisson Limit Theorem, Equidispersion, and Count Modeling*
+
+## Aim
+Model rare events using the Poisson distribution, verify the Binomial-to-Poisson limit, and check equidispersion ($\text{Var}/\text{Mean} = 1$) (**CO2**).
+
+## Case (Problem Statement)
+Find the probability of observing exactly $2$ events when the average arrival rate is $\lambda = 4$ events per hour, and demonstrate how $\text{Binomial}(n, p)$ converges to $\text{Poisson}(np)$ as $n$ increases.
+
+## Algorithm
+1. Import `numpy`, `matplotlib.pyplot`, `scipy.stats.poisson`, and `scipy.stats.binom`.
+2. Set the Poisson rate $\lambda = 4.0$ events per unit interval and evaluate $P(X = 2)$.
+3. Compute PMFs over $k \in \{0, \dots, 12\}$ for $\text{Poisson}(\lambda=4)$ and $\text{Binomial}(n, \lambda/n)$ with $n = 20$ and $n = 200$.
+4. Plot all three curves together to verify the Poisson Limit Theorem visually.
+
+
+## Python Implementation & Verification
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import poisson, binom
+
+lam = 4.0
+print(f"P(X = 2 | lambda={lam}) = {poisson.pmf(2, lam):.4f}")
+
+k_grid = np.arange(0, 13)
+fig, ax = plt.subplots(figsize=(7.5, 3.8))
+ax.plot(k_grid, poisson.pmf(k_grid, lam), "o-", color="#0f3d6e", label="Poisson(λ=4)")
+ax.plot(k_grid, binom.pmf(k_grid, n=20, p=lam/20), "s--", color="#b31b1b", alpha=0.7, label="Binomial(n=20, p=0.2)")
+ax.plot(k_grid, binom.pmf(k_grid, n=200, p=lam/200), "^:", color="#0d7377", alpha=0.85, label="Binomial(n=200, p=0.02)")
+ax.set_title("Poisson Limit Theorem: Binomial Convergence")
+ax.set_xlabel("Event Count (k)")
+ax.set_ylabel("Probability")
+ax.legend()
+ax.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+## Application Problems
+1. **Machine Breakdowns:** $\lambda = 3$/month. Compute $P(X=5)$, $P(X>2)$, and plot $k=0,\dots,10$.
+2. **Call Center Traffic:** $\lambda = 10$/hour. Compute $P(X=7)$, $P(X \le 5)$, and $P(X < 2)$.
+
+# Lab 06: Normal Distribution & Q-Q Diagnostics
+
+*CO3 | Standardization, Gaussian MLE, and Normality Verification*
+
+## Aim
+Compute Normal interval probabilities via standardization $Z = (X-\mu)/\sigma$, verify normality with Q-Q plots, and apply $3\sigma$ anomaly detection (**CO3**).
+
+## Case (Problem Statement)
+Calculate the probability that a standard normal random variable falls between $-1$ and $1$, and evaluate whether $500$ simulated bolt diameters ($\mu = 10.0\text{ mm}, \sigma = 0.2\text{ mm}$) satisfy normality diagnostics.
+
+## Algorithm
+1. Import `numpy`, `matplotlib.pyplot`, `scipy.stats.norm`, and `scipy.stats.probplot`.
+2. Compute $P(-1 \le Z \le 1) = \Phi(1) - \Phi(-1)$ for the standard normal distribution.
+3. Simulate $N = 500$ bolt diameters from $\mathcal{N}(10.0, 0.2^2)$ using a seeded generator.
+4. Overlay the theoretical Gaussian PDF on the histogram and inspect linearity on a Normal Q-Q plot.
+
+## Python Implementation & Verification
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm, probplot
+
+prob = norm.cdf(1.0, 0.0, 1.0) - norm.cdf(-1.0, 0.0, 1.0)
+print(f"P(-1 <= Z <= 1) = {prob:.4f}")
+
+rng = np.random.default_rng(42)
+bolts = rng.normal(loc=10.0, scale=0.2, size=500)
+
+fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.6))
+x_grid = np.linspace(9.3, 10.7, 300)
+axes[0].hist(bolts, bins=22, density=True, alpha=0.65, color="#0d7377", edgecolor="black", label="Measured")
+axes[0].plot(x_grid, norm.pdf(x_grid, 10.0, 0.2), "r-", lw=2, label="Theoretical N(10, 0.2²)")
+axes[0].set_title("Bolt Diameters vs. Theoretical PDF")
+axes[0].legend()
+
+probplot(bolts, dist="norm", plot=axes[1])
+axes[1].set_title("Normal Q-Q Plot")
+plt.tight_layout()
+plt.show()
+```
+
+## Application Problems
+1. **Weekly Wages:** $N=1000$ workers, $\mu=70$, $\sigma=5$ (Rs.). Estimate counts for (i) $[70, 72]$, (ii) $> 75$, (iii) $< 65$.
+2. **Bolt Diameter Check:** Simulate $500$ bolts with $\sigma = 0.2\text{ mm}$ and verify centering at $10\text{ mm}$ via Q-Q plot.
+
+# Lab 07: Uniform Distribution & Quantization Error
+
+*CO3 | Continuous Uniform PDF, Variance Derivation, and Weight Initialization*
+
+## Aim
+Model continuous uniform uncertainty over $[a, b]$, verify $\mathbb{E}[X]$ and $\text{Var}(X)$, and apply Uniform models to ADC quantization noise (**CO3**).
+
+::: {.callout-important}
+**Manual Correction:** Physical manufacturing tolerances (like bolt diameters) follow a **Normal** distribution, not a Uniform distribution. Uniform models apply to **ADC quantization noise**, **random phase offsets**, and **PRNG seeds**.
+:::
+
+## Case (Problem Statement)
+Obtain the mean and variance of a continuous random variable $X \sim \text{Uniform}[2, 8]$, verify them via $10{,}000$ Monte Carlo samples, and plot the PDF curve.
+
+## Algorithm
+1. Import `numpy`, `matplotlib.pyplot`, and `scipy.stats.uniform`.
+2. Define the interval bounds $a = 2.0$ and $b = 8.0$ and compute theoretical mean $(a+b)/2$ and variance $(b-a)^2/12$.
+3. Simulate $N = 10{,}000$ uniform samples with `rng.uniform(a, b)` and compare empirical moments to theory.
+4. Plot the simulated histogram, theoretical flat PDF, and vertical mean line.
+
+## Python Implementation & Verification
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import uniform
+
+a, b = 2.0, 8.0
+mean_th, var_th = (a + b) / 2, ((b - a) ** 2) / 12
+rng = np.random.default_rng(42)
+samples = rng.uniform(a, b, size=10000)
+print(f"Theoretical Mean={mean_th:.2f}, Var={var_th:.2f} | Empirical Mean={samples.mean():.3f}, Var={samples.var(ddof=1):.3f}")
+
+x = np.linspace(a - 1, b + 1, 500)
+fig, ax = plt.subplots(figsize=(7.5, 3.6))
+ax.hist(samples, bins=25, density=True, alpha=0.45, color="#0d7377", label="Simulated")
+ax.plot(x, uniform.pdf(x, loc=a, scale=b - a), color="#0f3d6e", lw=2.2, label="Theoretical PDF")
+ax.axvline(mean_th, color="#b31b1b", linestyle="--", label=f"Mean = {mean_th}")
+ax.set_title(f"Continuous Uniform[{a}, {b}] Distribution")
+ax.legend()
+ax.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+## Application Problems
+1. **ADC Quantization Error:** Step size $\Delta = 0.01\text{ V}$, $E \sim \text{Uniform}[-\Delta/2, \Delta/2]$. Verify RMS error $\Delta/\sqrt{12}$ via simulation.
+2. **Furnace Temperature Deadband:** $T \sim \text{Uniform}[200, 250]^\circ\text{C}$. Compute mean, variance, and $P(T > 235^\circ\text{C})$.
+
+# Lab 08: Laplace Transform & Frequency Response
+
+*CO4 | Symbolic Laplace Transform, ROC, and Bode Magnitude/Phase Plots*
+
+## Aim
+Compute the Laplace transform $F(s) = \mathcal{L}\{f(t)\}$ symbolically, extract its Region of Convergence (ROC), and visualize the time-domain signal separately from its frequency-domain Bode response $s = j\omega$ (**CO4**).
+
+## First Principles
+$$\mathcal{L}\{f(t)\} = F(s) = \int_0^\infty f(t) e^{-st}\,dt, \qquad s = \sigma + j\omega.$$
+
+::: {.callout-note}
+**Critical Fixes:** (1) The legacy manual plotted $f(t)$ and $F(s)$ on the same axis (`t / s`). Here, time-domain $f(t)$ and frequency-domain Bode plots ($s = j\omega$) are separated cleanly. (2) Evaluating along $s = j\omega$ reveals the true phase response $\arg(F(j\omega))$, whereas real $s > 0$ always yields phase $0$.
+:::
+
+## Case (Problem Statement)
+Compute the symbolic Laplace transform and Region of Convergence of $f(t) = e^{-t}$, and visualize its time-domain decay alongside its Bode magnitude and phase plots ($s = j\omega$).
+
+## Algorithm
+1. Import `sympy`, `numpy`, and `matplotlib.pyplot`, declaring $t > 0$ as real positive.
+2. Compute $F(s) = \mathcal{L}\{f(t)\}$ and extract the Region of Convergence (ROC) via `sp.laplace_transform`.
+3. Lambdify $f(t)$ for the time domain and $F(j\omega)$ for the frequency-domain Bode response.
+4. Plot $f(t)$, $|F(j\omega)|$, and $\arg(F(j\omega))$ on three separate subplots.
+
+
+## Python Implementation & Verification
+
+```{python}
+import sympy as sp
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = sp.Symbol("t", real=True, positive=True)
+s = sp.Symbol("s")
+w = sp.Symbol("omega", real=True)
+
+f = sp.exp(-t)
+F_expr, roc_a, cond = sp.laplace_transform(f, t, s)
+print(f"f(t) = {f} -> F(s) = {F_expr} | ROC: Re(s) > {roc_a}")
+
+# Evaluate Time Domain f(t) and Frequency Response F(j*omega)
+f_num = sp.lambdify(t, f, modules=["numpy"])
+F_jw_num = sp.lambdify(w, F_expr.subs(s, sp.I * w), modules=["numpy"])
+
+t_vals = np.linspace(0, 5, 200)
+w_vals = np.linspace(0.01, 10, 300)
+F_jw_vals = F_jw_num(w_vals)
+
+fig, axes = plt.subplots(1, 3, figsize=(11.5, 3.4))
+axes[0].plot(t_vals, f_num(t_vals), color="#0f3d6e", lw=2)
+axes[0].set_title("Time Domain: f(t) = exp(-t)")
+axes[0].set_xlabel("t (s)")
+axes[0].grid(alpha=0.3)
+
+axes[1].plot(w_vals, np.abs(F_jw_vals), color="#0d7377", lw=2)
+axes[1].set_title("Magnitude |F(jω)|")
+axes[1].set_xlabel("ω (rad/s)")
+axes[1].grid(alpha=0.3)
+
+axes[2].plot(w_vals, np.angle(F_jw_vals, deg=True), color="#b31b1b", lw=2)
+axes[2].set_title("Phase arg(F(jω)) [deg]")
+axes[2].set_xlabel("ω (rad/s)")
+axes[2].grid(alpha=0.3)
+
+plt.tight_layout()
+plt.show()
+```
+
+## AI-Era Bridge & Application Problems
+Poles in the left-half $s$-plane ($\text{Re}(s) < 0$) guarantee exponential stability—a principle used to constrain **Neural ODEs** and continuous-time state-space models (e.g., S4/Mamba).
+
+1. **RC Circuit Signal:** Compute the Laplace transform and ROC of $f(t) = A e^{-\alpha t} + B t$ (exponential decay + ramp, with $A = 5, \alpha = 2, B = 3$), and plot its time-domain waveform and Bode magnitude $|F(j\omega)|$.
+
+# Lab 09: Solving Differential Equations via Laplace Transform
+
+*CO4 | Symbolic ODE Transformation, Second-Order Systems, and Numerical Verification*
+
+## Aim
+Solve first- and second-order linear ODEs symbolically using the Laplace transform, eliminate `Heaviside` artifacts via `positive=True`, and verify solutions against `scipy.integrate.solve_ivp` (**CO4**).
+
+## First Principles
+Using $\mathcal{L}\{y'(t)\} = sY(s) - y(0)$ and $\mathcal{L}\{y''(t)\} = s^2 Y(s) - sy(0) - y'(0)$, any constant-coefficient linear ODE becomes an algebraic equation in $Y(s)$.
+
+## Case (Problem Statement)
+Solve (i) $y'(t) + y(t) = 1$ with $y(0) = 0$, and (ii) the damped mass-spring system $y''(t) + 2y'(t) + 5y(t) = 0$ with $y(0) = 1, y'(0) = 0$ using Laplace transforms, and verify the solution numerically.
+
+## Algorithm
+1. Import `sympy`, `numpy`, `matplotlib.pyplot`, and `scipy.integrate.solve_ivp`.
+2. Declare $t > 0$ and apply the Laplace derivative identities $\mathcal{L}\{y'\} = sY(s) - y(0)$ and $\mathcal{L}\{y''\} = s^2Y(s) - sy(0) - y'(0)$.
+3. Solve the resulting algebraic equation for $Y(s)$ and invert via `sp.inverse_laplace_transform`.
+4. Cross-verify the symbolic solution against `solve_ivp` and plot both curves.
+
+
+
+## Python Implementation & Verification
+
+```{python}
+import sympy as sp
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import solve_ivp
+
+t = sp.Symbol("t", real=True, positive=True)
+s, Y_s = sp.symbols("s Y_s")
+
+# 1. First-order ODE: y'(t) + y(t) = 1, y(0) = 0
+y0 = 0
+L_y_prime = s * Y_s - y0
+L_rhs = sp.laplace_transform(1, t, s, noconds=True)
+eq1 = sp.Eq(L_y_prime + Y_s, L_rhs)
+Y_sol1 = sp.solve(eq1, Y_s)[0]
+y_t1 = sp.inverse_laplace_transform(Y_sol1, s, t)
+print("1st-Order Solution y(t) =", y_t1)
+
+# 2. Second-order Mass-Spring-Damper: m y'' + c y' + k y = 0, y(0)=1, y'(0)=0
+m, c, k = 1, 2, 5
+y_init, yp_init = 1, 0
+L_y_p = s * Y_s - y_init
+L_y_pp = s**2 * Y_s - s * y_init - yp_init
+eq2 = sp.Eq(m * L_y_pp + c * L_y_p + k * Y_s, 0)
+Y_sol2 = sp.solve(eq2, Y_s)[0]
+y_t2 = sp.simplify(sp.inverse_laplace_transform(Y_sol2, s, t))
+print("2nd-Order Damped Solution y(t) =", y_t2)
+
+# Numerical verification via solve_ivp
+sol_num = solve_ivp(lambda _t, z: [z[1], -(c * z[1] + k * z[0]) / m], [0, 8], [y_init, yp_init], t_eval=np.linspace(0, 8, 300))
+y_sym_fn = sp.lambdify(t, y_t2, modules=["numpy"])
+max_err = np.max(np.abs(y_sym_fn(sol_num.t) - sol_num.y[0]))
+print(f"Max Laplace vs. solve_ivp discrepancy: {max_err:.2e}")
+
+fig, ax = plt.subplots(figsize=(7.5, 3.6))
+ax.plot(sol_num.t, y_sym_fn(sol_num.t), color="#0f3d6e", lw=2.2, label="Exact Laplace Solution")
+ax.plot(sol_num.t[::12], sol_num.y[0][::12], "ro", ms=4, label="Numerical (solve_ivp)")
+ax.set_title("Mass-Spring-Damper: Laplace vs. Numerical Verification")
+ax.set_xlabel("t (s)")
+ax.set_ylabel("y(t)")
+ax.legend()
+ax.grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+## AI-Era Bridge & Application Problems
+Exact Laplace solutions serve as analytical ground-truth benchmarks for validating **Physics-Informed Neural Networks (PINNs)** on stiff or oscillatory ODEs.
+
+1. **Forced Damped Oscillator:** Solve $y''(t) + 2y'(t) + 5y(t) = 10\sin(t)$ with $y(0)=0, y'(0)=0$ using Laplace transforms and verify against `solve_ivp`.
+
+# Lab 10: Fourier Transform, Spectral Normalization & Denoising
+
+*CO5 | Exact rfft Amplitude Scaling, Endpoint Alignment, and iFFT Denoising*
+
+## Aim
+Compute and visualize the single-sided amplitude spectrum of a signal using `rfft`, eliminate spectral leakage and scaling errors, and perform inverse-FFT denoising (**CO5**).
+
+::: {.callout-important}
+**Three FFT Bugs Fixed:**
+1. `np.linspace(0, duration, N, endpoint=False)` prevents off-bin spectral leakage.
+2. `scipy.fft.rfft` / `rfftfreq` avoids negative-frequency plot wrap-around.
+3. Scaling by `2.0 / N` recovers true physical signal amplitudes (e.g., $A = 10$ and $A = 5$).
+:::
+
+## Case (Problem Statement)
+Decompose a noisy $1000\text{ Hz}$-sampled signal containing a $50\text{ Hz}$ (amplitude $10$) and $120\text{ Hz}$ (amplitude $5$) component using `rfft`, recover exact peak amplitudes, and denoise the waveform via `irfft`.
+
+## Algorithm
+1. Import `numpy`, `matplotlib.pyplot`, and `scipy.fft` (`rfft`, `rfftfreq`, `irfft`).
+2. Construct a uniform time grid with `endpoint=False` ($f_s = 1000\text{ Hz}, N = 1000$) and add Gaussian noise to a $50\text{ Hz} + 120\text{ Hz}$ signal.
+3. Compute the single-sided spectrum via `rfft` and normalize magnitudes by $2/N$.
+4. Threshold out noise bins, reconstruct the clean signal via `irfft`, and compare SNR before and after denoising.
+
+
+## Python Implementation & Verification
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.fft import rfft, rfftfreq, irfft
+
+rng = np.random.default_rng(42)
+fs = 1000       # Sampling rate (Hz)
+duration = 1.0  # Seconds
+N = int(fs * duration)
+t = np.linspace(0, duration, N, endpoint=False)
+
+# Composite signal: 50 Hz (amp 10) + 120 Hz (amp 5) + Gaussian noise
+clean_signal = 10.0 * np.sin(2 * np.pi * 50 * t) + 5.0 * np.sin(2 * np.pi * 120 * t)
+noisy_signal = clean_signal + rng.normal(0, 3.0, size=N)
+
+freqs = rfftfreq(N, d=1 / fs)
+spectrum = rfft(noisy_signal)
+amp_spectrum = (2.0 / N) * np.abs(spectrum)
+
+# Spectral Denoising: retain bins with amplitude > 1.5
+filtered_spectrum = spectrum * (amp_spectrum > 1.5)
+denoised_signal = irfft(filtered_spectrum, n=N)
+
+snr_before = 10 * np.log10(np.var(clean_signal) / np.var(noisy_signal - clean_signal))
+snr_after = 10 * np.log10(np.var(clean_signal) / np.var(denoised_signal - clean_signal))
+print(f"Peak @ 50 Hz: {amp_spectrum[freqs == 50][0]:.2f} | Peak @ 120 Hz: {amp_spectrum[freqs == 120][0]:.2f}")
+print(f"Denoising SNR: {snr_before:.2f} dB -> {snr_after:.2f} dB")
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 3.8))
+axes[0].plot(t[:100], noisy_signal[:100], alpha=0.5, label="Noisy")
+axes[0].plot(t[:100], denoised_signal[:100], color="#0f3d6e", lw=2, label="iFFT Denoised")
+axes[0].set_title("Time Domain (First 0.1s)")
+axes[0].set_xlabel("Time (s)")
+axes[0].legend()
+axes[0].grid(alpha=0.3)
+
+axes[1].plot(freqs, amp_spectrum, color="#b31b1b")
+axes[1].set_xlim(0, 200)
+axes[1].set_title("Normalized Single-Sided Amplitude Spectrum")
+axes[1].set_xlabel("Frequency (Hz)")
+axes[1].set_ylabel("Amplitude")
+axes[1].grid(alpha=0.3)
+plt.tight_layout()
+plt.show()
+```
+
+## AI-Era Bridge & Application Problems
+Deep networks exhibit **spectral bias** (learning low frequencies before high frequencies); **Fourier Feature Embeddings** $\gamma(x) = [\cos(2\pi B x), \sin(2\pi B x)]$ resolve this in NeRFs and PINNs.
+
+1. **5 Hz Pure Tone Check:** Verify that a unit-amplitude $5\text{ Hz}$ sine wave sampled at $100\text{ Hz}$ produces an exact peak of `1.00` at $5\text{ Hz}$ with zero leakage.
+2. **Roll-Number Vibration Fault:** Add a third fault harmonic at `(200 + roll_last_two_digits)` Hz with amplitude $3.0$ to the rotating-machine signal and recover it via `rfft`.
